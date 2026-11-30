@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-motion="live">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giải Thích Ngữ Pháp Tiếng Anh Mai Lan Hương | Tác giả: Đặng Thái Khang</title>
+  <meta name="description" content="Hệ thống học và luyện tập toàn diện 9 Chương Ngữ pháp Tiếng Anh Mai Lan Hương: Video bài giảng tiếng Việt, Lý thuyết & Công thức, Từ vựng & Từ đồng nghĩa, Phát âm TTS và 135 Bài tập có giải thích chi tiết. Biên soạn: Đặng Thái Khang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Playpen+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Ambient Studio Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       INTERACTIVE LOGIN GATE WITH FLASHLIGHT PASSWORD BEAM EFFECT
+       Username: OanhNguyen271 | Password: 27012006
+       ======================================================================== -->
+  <div class="login-gate" id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-top-bar">
+      <div class="login-author-pill">
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f451/512.gif" alt="" width="22" height="22" />
+        <span>Tác giả biên soạn: <strong>Đặng Thái Khang</strong></span>
+      </div>
+      <button type="button" class="btn btn-theme-toggle" id="btnLoginThemeToggle" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng / Tối">
+        <span class="theme-icon">☀️</span>
+        <span class="theme-label">Chế độ Sáng</span>
+      </button>
+    </div>
+
+    <div class="login-card" id="loginCard">
+      <div class="login-floating-stickers" aria-hidden="true">
+        <img class="l-sticker ls-1" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f984/512.gif" alt="" width="48" height="48" />
+        <img class="l-sticker ls-2" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f31f/512.gif" alt="" width="42" height="42" />
+      </div>
+
+      <div class="login-mascot-wrap">
+        <img id="loginMascotImg" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f98a/512.gif" alt="Mascot" width="76" height="76" />
+        <span class="login-hand-badge">Welcome to English Grammar Lab! ✨</span>
+      </div>
+
+      <h1 class="login-title" id="loginTitle">Cổng Học Tập Ngữ Pháp Mai Lan Hương</h1>
+      <p class="login-subtitle">
+        Vui lòng đăng nhập tài khoản học viên để mở khóa trọn bộ <strong>9 Chương · 28 Chuyên đề · 135 Bài tập</strong>
+      </p>
+
+      <form id="loginForm" class="login-form" onsubmit="handleLoginSubmit(event)" autocomplete="off">
+        <div class="login-field-group">
+          <label for="loginUsername">👤 Tên đăng nhập (Username)</label>
+          <div class="login-input-wrap">
+            <input type="text" id="loginUsername" placeholder="Nhập username của bạn..." required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="login-field-group">
+          <div class="login-pw-label-row">
+            <label for="loginPassword">🔑 Mật khẩu (Password)</label>
+            <span class="flashlight-hint" id="flashlightHintText">Bấm đèn pin 🔦 để chiếu sáng mật khẩu</span>
+          </div>
+
+          <!-- PASSWORD STAGE WITH FLASHLIGHT CONE BEAM -->
+          <div class="password-stage" id="passwordStage">
+            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu..." required autocomplete="off" />
+
+            <!-- Conical Flashlight Beam Overlay -->
+            <div class="flashlight-beam" id="flashlightBeam" aria-hidden="true">
+              <div class="beam-core"></div>
+              <div class="beam-dust d1"></div>
+              <div class="beam-dust d2"></div>
+              <div class="beam-dust d3"></div>
+            </div>
+
+            <!-- Flashlight Lamp Toggle Button -->
+            <button type="button"
+                    class="btn-flashlight"
+                    id="btnFlashlight"
+                    onclick="togglePasswordFlashlight()"
+                    aria-label="Bật hoặc tắt đèn chiếu xem mật khẩu"
+                    title="Bật đèn pin chiếu xem mật khẩu">
+              <span class="lamp-head">🔦</span>
+              <span class="lamp-status" id="lampStatusText">Soi đèn</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-error-box" id="loginErrorBox" role="alert" aria-live="assertive">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f92f/512.gif" alt="" width="26" height="26" />
+          <span id="loginErrorText">Sai tài khoản hoặc mật khẩu! Vui lòng kiểm tra lại (bấm 🔦 Soi đèn để xem mật khẩu đã gõ).</span>
+        </div>
+
+        <div class="login-remember-row">
+          <label class="remember-check">
+            <input type="checkbox" id="loginRemember" checked />
+            <span>Ghi nhớ đăng nhập trên trình duyệt này</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-login-submit">
+          <span>🚀 Mở Khóa Kho Tàng Ngữ Pháp</span>
+        </button>
+      </form>
+
+      <div class="login-footer-note">
+        <span>📚 Dựa trên sách <em>Giải Thích Ngữ Pháp Tiếng Anh – Mai Lan Hương</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN APPLICATION SHELL
+       ======================================================================== -->
+  <div id="appShell" class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="sticky-bar">
+      <div class="sticky-bar-inner">
+        <div class="brand-mini" onclick="switchView('overview')" style="cursor:pointer;" title="Về trang Tổng quan">
+          <img class="mini-sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Owl" width="34" height="34" />
+          <div>
+            <div class="brand-top-line">
+              <span class="brand-badge">MAI LAN HƯƠNG</span>
+              <span class="brand-name">English Grammar Master</span>
+            </div>
+            <div class="brand-author-sub">Tác giả: <strong>Đặng Thái Khang</strong></div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" title="Tiến độ hoàn thành 135 câu bài tập toàn sách">
+          <div class="progress-track">
+            <div class="progress-fill" id="globalProgressFill"></div>
+          </div>
+          <span class="progress-text" id="globalProgressText">0% (0/135)</span>
+        </div>
+
+        <div class="top-actions">
+          <button type="button" class="btn btn-theme-toggle" id="btnMainThemeToggle" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng / Tối">
+            <span class="theme-icon">☀️</span>
+            <span class="theme-label">Sáng / Tối</span>
+          </button>
+          <button type="button" class="btn btn-history" id="btnOpenHistory" onclick="openHistoryModal()" title="Xem lịch sử nộp bài và kiểm tra từng chương">
+            <span>📜 Lịch sử</span>
+            <span class="history-count-badge" id="historyCountBadge">0</span>
+          </button>
+          <button type="button" class="btn btn-success" id="btnCheckAll" onclick="gradeAllChapters()">
+            ✅ Nộp toàn bộ &amp; Chấm điểm
+          </button>
+          <button type="button" class="btn btn-outline" id="btnLockApp" onclick="lockAndLogout()" title="Khóa màn hình / Xem lại cổng đăng nhập đèn chiếu">
+            🔒 Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero Banner -->
+      <section class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges-row">
+              <span class="hero-eyebrow">
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif" alt="" width="20" height="20" />
+                Complete Interactive Grammar Companion
+              </span>
+              <span class="diecut-sticker">
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f451/512.gif" alt="" width="18" height="18" />
+                Tác giả: Đặng Thái Khang
+              </span>
+              <span class="diecut-sticker sticker-mint">
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f973/512.gif" alt="" width="18" height="18" />
+                9 Chương · 416 Trang Sách
+              </span>
+            </div>
+
+            <h1 class="hero-title">GIẢI THÍCH NGỮ PHÁP TIẾNG ANH – MAI LAN HƯƠNG</h1>
+            <p class="hero-subtitle">
+              Hệ thống học tập tương tác toàn diện:
+              <span class="nowrap-badge">🎬 18 Video bài giảng</span> ·
+              <span class="nowrap-badge">📖 28 Chuyên đề lý thuyết</span> ·
+              <span class="nowrap-badge">🗣️ Từ vựng &amp; Đồng nghĩa (🔊 UK/US)</span> ·
+              <span class="nowrap-badge">✍️ 135 Bài tập có giải thích</span>
+            </p>
+
+            <div class="hero-handwritten-quote">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/270d_fe0f/512.gif" alt="" width="28" height="28" />
+              <span>"Học ngữ pháp không khô khan khi ta hiểu bản chất, nghe phát âm chuẩn và thực hành ngay trên từng trang sách!" — <strong>Đặng Thái Khang</strong></span>
+            </div>
+          </div>
+
+          <div class="hero-mascot-cluster" aria-hidden="true">
+            <div class="mascot-main-badge">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f60e/512.gif" alt="Cool Student" width="80" height="80" />
+              <div class="mascot-speech">Master all 9 Chapters! 🚀</div>
+            </div>
+            <div class="floating-sticker fs-top-left">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f984/512.gif" alt="" width="38" height="38" />
+            </div>
+            <div class="floating-sticker fs-bottom-right">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f308/512.gif" alt="" width="36" height="36" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Profile & Global Search Bar -->
+        <div class="hero-controls-bar">
+          <div class="student-mini-inputs">
+            <div class="mini-field">
+              <label for="studentName">👨‍🎓 Học viên:</label>
+              <input type="text" id="studentName" value="Oanh Nguyễn" placeholder="Nhập họ tên..." />
+            </div>
+            <div class="mini-field">
+              <label for="studentClass">🏫 Lớp / Khóa:</label>
+              <input type="text" id="studentClass" placeholder="VD: 12A1 / IELTS..." />
+            </div>
+          </div>
+
+          <div class="search-box-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="globalSearchInput" placeholder="Tìm nhanh chương, công thức (VD: wish, bị động, OSASCOMP, idiom)..." oninput="handleGlobalSearch(this.value)" />
+            <button type="button" class="btn-clear-search" id="btnClearSearch" onclick="clearGlobalSearch()" style="display:none;">✕</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Chapter Navigation Pills -->
+      <nav class="nav-tabs" id="chapterTabs" aria-label="Điều hướng các chương"></nav>
+
+      <!-- ====================================================================
+           OVERVIEW & INTRODUCTION HUB (GIAO DIỆN CHUNG & GIỚI THIỆU)
+           ==================================================================== -->
+      <section id="overviewSection" class="overview-section">
+        <!-- 4-Step Learning Method Banner -->
+        <div class="method-banner">
+          <div class="method-header">
+            <div>
+              <span class="sec-eyebrow">PHƯƠNG PHÁP HỌC TẬP 4 BƯỚC</span>
+              <h2 class="sec-heading">Lộ Trình Chinh Phục Cuốn Sách Mai Lan Hương</h2>
+            </div>
+            <div class="author-signature-card">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="" width="36" height="36" />
+              <div>
+                <div class="sig-label">Biên soạn &amp; Thiết kế</div>
+                <div class="sig-name">Đặng Thái Khang</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-steps-grid">
+            <div class="method-step-card">
+              <div class="m-step-top">
+                <span class="m-step-num">Bước 01</span>
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3af/512.gif" alt="" width="36" height="36" />
+              </div>
+              <h3>🎬 Xem Video Giảng Trước</h3>
+              <p>Mỗi chương đều tích hợp sẵn 2 video bài giảng tiếng Việt chọn lọc giúp bạn nắm bức tranh tổng thể trước khi đọc lý thuyết.</p>
+            </div>
+
+            <div class="method-step-card">
+              <div class="m-step-top">
+                <span class="m-step-num">Bước 02</span>
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4a1/512.gif" alt="" width="36" height="36" />
+              </div>
+              <h3>📖 Học Công Thức &amp; Mẹo Viết Tay</h3>
+              <p>Đầy đủ các tiểu mục theo sát mục lục 416 trang sách kèm sổ tay ghi chú viết tay, câu thần chú dễ nhớ và nút 🔊 nghe câu mẫu.</p>
+            </div>
+
+            <div class="method-step-card">
+              <div class="m-step-top">
+                <span class="m-step-num">Bước 03</span>
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3b6/512.gif" alt="" width="36" height="36" />
+              </div>
+              <h3>🗣️ Từ Vựng, Dịch Nghĩa &amp; Đồng Nghĩa</h3>
+              <p>Tra cứu từ vựng, cụm động từ, thành ngữ xuất hiện trong sách với phiên âm IPA, giọng đọc Anh-Anh / Anh-Mỹ và từ đồng nghĩa/trái nghĩa.</p>
+            </div>
+
+            <div class="method-step-card">
+              <div class="m-step-top">
+                <span class="m-step-num">Bước 04</span>
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.gif" alt="" width="36" height="36" />
+              </div>
+              <h3>✍️ Làm Bài Tập &amp; Lưu Lịch Sử</h3>
+              <p>Luyện 135 câu bài tập trích từ sách kèm giải thích đáp án chi tiết từng câu và tự động lưu mọi lần kiểm tra vào 📜 Lịch sử.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diverse Animated Sticker Mood Bar -->
+        <div class="sticker-gallery-strip">
+          <div class="sg-left">
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1fa84/512.gif" alt="" width="34" height="34" />
+            <div>
+              <strong>Góc Cảm Hứng Học Tập Mỗi Ngày</strong>
+              <span>Bấm vào bất kỳ sticker nào bên cạnh để nghe câu trích dẫn tiếng Anh truyền động lực!</span>
+            </div>
+          </div>
+          <div class="sg-icons">
+            <button type="button" class="sg-btn" onclick="speakMotivation('Practice makes perfect! Keep going!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f63b/512.gif" alt="Cat" width="34" height="34" />
+            </button>
+            <button type="button" class="sg-btn" onclick="speakMotivation('Every expert was once a beginner!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f43c/512.gif" alt="Panda" width="34" height="34" />
+            </button>
+            <button type="button" class="sg-btn" onclick="speakMotivation('Grammar is the logic of speech. You can do it!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f98a/512.gif" alt="Fox" width="34" height="34" />
+            </button>
+            <button type="button" class="sg-btn" onclick="speakMotivation('Slow and steady wins the race!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f422/512.gif" alt="Turtle" width="34" height="34" />
+            </button>
+            <button type="button" class="sg-btn" onclick="speakMotivation('Take a sip of coffee and conquer English grammar!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2615/512.gif" alt="Coffee" width="34" height="34" />
+            </button>
+            <button type="button" class="sg-btn" onclick="speakMotivation('Shine bright like a diamond!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f98b/512.gif" alt="Butterfly" width="34" height="34" />
+            </button>
+            <button type="button" class="sg-btn" onclick="speakMotivation('You are a grammar champion!')" title="Nghe câu truyền động lực">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f920/512.gif" alt="Cowboy" width="34" height="34" />
+            </button>
+          </div>
+        </div>
+
+        <!-- 9 Chapters Interactive Directory Grid -->
+        <div class="chapters-overview-header">
+          <div>
+            <span class="sec-eyebrow">MỤC LỤC TOÀN SÁCH (TRANG 1 – 416)</span>
+            <h2 class="sec-heading">Khám Phá Đầy Đủ 9 Chương Trong Sách Mai Lan Hương</h2>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="switchView('all')">
+            📋 Mở Xem Tất Cả 9 Chương Cùng Lúc
+          </button>
+        </div>
+
+        <div class="chapter-directory-grid" id="chapterDirectoryGrid"></div>
+      </section>
+
+      <!-- Search Results Panel (Visible when searching) -->
+      <section id="searchResultsSection" class="search-results-section" style="display:none;"></section>
+
+      <!-- All 9 Chapters Content Wrapper -->
+      <div id="chaptersWrapper"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="" width="36" height="36" />
+          <div>
+            <strong>Cẩm Nang Giải Thích Ngữ Pháp Tiếng Anh – Mai Lan Hương</strong>
+            <p>Thiết kế, biên soạn &amp; phát triển hệ thống tương tác bởi <span class="hand-author">Đặng Thái Khang</span></p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="btn btn-outline" onclick="switchView('overview')">🏠 Trang Tổng Quan</button>
+          <button type="button" class="btn btn-history" onclick="openHistoryModal()">📜 Xem Lịch Sử Làm Bài</button>
+          <button type="button" class="btn btn-secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Lên Đầu Trang</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       RESULT SUMMARY MODAL
+       ======================================================================== -->
+  <div class="summary-modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalStudentInfo">
+    <div class="summary-modal">
+      <div class="modal-sticker-wrap">
+        <img id="modalStickerGif" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="Trophy" width="78" height="78" />
+      </div>
+      <span class="ex-badge">KẾT QUẢ TỔNG KẾT 9 CHƯƠNG</span>
+      <h2 id="modalStudentInfo" class="modal-heading">Chúc mừng bạn đã hoàn thành!</h2>
+      <div class="score-circle">
+        <span class="big-num" id="modalScorePoint">0.0</span>
+        <span class="sub-num" id="modalScoreRaw">0 / 135 câu đúng</span>
+      </div>
+      <p id="modalFeedbackMsg" class="modal-feedback-text"></p>
+      <div class="saved-history-pill">
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2705/512.gif" alt="" width="18" height="18" />
+        <span>Đã tự động lưu kết quả vào Lịch sử làm bài</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" onclick="closeModal()">👀 Xem giải thích đáp án</button>
+        <button class="btn btn-history" type="button" onclick="closeModal(); openHistoryModal();">📜 Xem lịch sử</button>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">🖨️ In / Lưu PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBMISSION & CHECK HISTORY DRAWER
+       ======================================================================== -->
+  <div class="history-modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="history-panel">
+      <div class="history-header">
+        <div class="history-title-row">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="" width="36" height="36" />
+          <div>
+            <h2 id="historyModalTitle">Lịch sử Nộp bài &amp; Kiểm tra</h2>
+            <p class="history-sub">Tự động lưu mỗi khi bạn nhấn Kiểm tra từng chương hoặc Nộp toàn bộ</p>
+          </div>
+        </div>
+        <button class="btn-icon-close" type="button" onclick="closeHistoryModal()" aria-label="Đóng lịch sử">✕</button>
+      </div>
+
+      <div class="history-stats-row">
+        <div class="h-stat-card">
+          <span class="h-stat-label">Tổng lượt lưu</span>
+          <strong class="h-stat-val" id="hStatTotal">0</strong>
+        </div>
+        <div class="h-stat-card">
+          <span class="h-stat-label">Điểm cao nhất</span>
+          <strong class="h-stat-val accent-gold" id="hStatBest">—</strong>
+        </div>
+        <div class="h-stat-card">
+          <span class="h-stat-label">Lần lưu gần nhất</span>
+          <strong class="h-stat-val" id="hStatLatest">—</strong>
+        </div>
+      </div>
+
+      <div class="history-toolbar">
+        <div class="history-filters" id="historyFilters">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="setHistoryFilter('all')">Tất cả</button>
+          <button type="button" class="filter-chip" data-filter="full" onclick="setHistoryFilter('full')">🏆 Nộp toàn sách</button>
+          <button type="button" class="filter-chip" data-filter="single" onclick="setHistoryFilter('single')">📝 Kiểm tra từng chương</button>
+        </div>
+        <button type="button" class="btn btn-danger-ghost" onclick="clearAllHistory()">
+          🗑️ Xóa lịch sử
+        </button>
+      </div>
+
+      <div class="history-list" id="historyListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite">Đã lưu kết quả!</div>
+
+  <!-- Scripts -->
+  <script src="data-chapters-1-4.js"></script>
+  <script src="data-chapters-5-9.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
